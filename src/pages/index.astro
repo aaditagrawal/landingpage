@@ -283,6 +283,25 @@ const avatarPreload = await getImage({ src: pfp, width: 56, format: "avif" });
         }
     }
 
+    @supports selector(::details-content) and (interpolate-size: allow-keywords) and (transition-behavior: allow-discrete) {
+        @media (prefers-reduced-motion: no-preference) {
+            .disclosures details::details-content {
+                interpolate-size: allow-keywords;
+                block-size: 0;
+                overflow: clip;
+                contain: layout;
+                transition:
+                    block-size var(--dur-fast) ease-out,
+                    content-visibility var(--dur-fast) allow-discrete,
+                    display var(--dur-fast) allow-discrete;
+            }
+
+            .disclosures details[open]::details-content {
+                block-size: auto;
+            }
+        }
+    }
+
     .disclosure-content {
         padding-block: var(--space-xs) var(--space-md);
         overflow-wrap: anywhere;
