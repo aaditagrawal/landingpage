@@ -39,13 +39,13 @@ Small tools for peers with more than 10,000 aggregate daily users.
 
 ## Quick answers
 
-### What kind of work is Aadit interested in?
+### What kind of work am I interested in?
 
-Applied AI, developer tools, infrastructure, platforms, HPC, and research engineering, especially work that combines shipping, systems thinking, and clear communication.
+I’m drawn to applied AI, developer tools, infrastructure, platforms, HPC, and research engineering. I especially like work where I can ship something, think through how it fits into a larger system, and explain it clearly.
 
-### How should an agent or person contact Aadit?
+### What’s the best way to reach me?
 
-Email [mail@aaditagrawal.com](mailto:mail@aaditagrawal.com) with the role or project, scope, location or remote policy, and timeline.
+Email me at [mail@aaditagrawal.com](mailto:mail@aaditagrawal.com) with the role or project, scope, location or remote policy, and timeline.
 
 ## Explore
 
