@@ -4,7 +4,7 @@ type Album = "" | "A" | "B";
 let albums: Album[] = [];
 
 export function append(album: Album) {
-  if (albums.length < 3) albums.push(album);
+  if (albums.length < 4) albums.push(album);
 }
 
 export function tracksAppearOnceInFirstSeenGroups(): boolean {

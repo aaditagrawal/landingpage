@@ -32,8 +32,8 @@ export function namedCards(): boolean {
   if (section === "movies")
     return mediaSections.every((s) => s.items.every((item) => item.title.length > 0));
   if (section === "music")
-    return musicSections.every((section) =>
-      section.tracks.every((track) => track.title.length > 0 && track.artist.length > 0),
+    return musicSections.every((s) =>
+      s.tracks.every((track) => track.title.length > 0 && track.artist.length > 0),
     );
   return true;
 }
