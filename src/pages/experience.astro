@@ -1,5 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import { fetchWithTimeout, getActivityCharts } from "../lib/activity";
 import { compactGithubSvg, compactHeatmapSvg, type HeatCell, type HeatLabel } from "../lib/heatmap";
 
 type HeatmapPoint = { timestamp: number; contributions: number };
@@ -64,23 +65,7 @@ function buildGiteaSvg(data: HeatmapPoint[]): string {
     });
 }
 
-const FETCH_TIMEOUT_MS = 4000;
-
-async function fetchWithTimeout(url: string): Promise<Response> {
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
-    try {
-        return await fetch(url, { signal: controller.signal });
-    } finally {
-        clearTimeout(timeout);
-    }
-}
-
-const ACTIVITY_TTL_MS = 30 * 60 * 1000;
-
-let activity = globalThis.__activityCharts;
-if (!activity || Date.now() - activity.at > ACTIVITY_TTL_MS) {
-const [githubSvg, giteaSvg] = await Promise.all([
+const { githubSvg, giteaSvg } = await getActivityCharts(() => Promise.all([
     (async () => {
         try {
             const res = await fetchWithTimeout("https://ghchart.rshah.org/576BFF/aaditagrawal");
@@ -110,11 +95,7 @@ const [githubSvg, giteaSvg] = await Promise.all([
             return "";
         }
     })(),
-]);
-    activity = { githubSvg, giteaSvg, at: Date.now() };
-    globalThis.__activityCharts = activity;
-}
-const { githubSvg, giteaSvg } = activity;
+]));
 ---
 
 <Layout title="Experience | Aadit Agrawal">
