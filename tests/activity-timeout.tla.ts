@@ -1,12 +1,10 @@
 // One fetchWithTimeout request, from fetch() to res.text() or res.json().
 let phase = "headers";
-let armed = true;
 let expired = false;
 
 export function receiveHeaders() {
   if (phase !== "headers") return;
   phase = "body";
-  armed = false; // clearTimeout in finally, before the body read
 }
 
 export function finish() {
@@ -14,11 +12,11 @@ export function finish() {
   phase = "done";
 }
 
-// Observe the four-second cutoff after processing any scheduled abort.
+// AbortSignal.timeout remains armed through both headers and body consumption.
 export function deadline() {
   if (expired) return;
   expired = true;
-  if (armed && phase !== "done") phase = "aborted";
+  if (phase !== "done") phase = "aborted";
 }
 
 export function boundedWait(): boolean {

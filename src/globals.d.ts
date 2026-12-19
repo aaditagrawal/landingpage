@@ -1,5 +1,5 @@
-/** Contribution charts rendered once per build and reused across page renders. */
-type ActivityChartsCache = { githubSvg: string; giteaSvg: string; at: number };
+type ActivityCharts = { githubSvg: string; giteaSvg: string; at: number };
+type ActivityChartsCache = { current?: ActivityCharts; pending?: Promise<ActivityCharts> };
 
 /**
  * Build-time memo shared by every render of /experience in a single `astro build`

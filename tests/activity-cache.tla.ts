@@ -6,7 +6,7 @@ let fresh = false;
 export function render() {
   if (renders === 2) return;
   renders++;
-  if (fresh) return;
+  if (fresh || pending > 0) return; // getActivityCharts reuses cache.pending before awaiting
   pending++;
 }
 

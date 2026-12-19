@@ -17,7 +17,9 @@ export function compactHeatmapSvg(opts: {
 }): string {
   const byScore: string[][] = [[], [], [], [], []];
   for (const { x, y, score } of opts.cells) {
-    byScore[score]?.push(`M${x} ${y}h${CELL}v${CELL}h-${CELL}z`);
+    const segments = byScore[score];
+    if (!segments) return "";
+    segments.push(`M${x} ${y}h${CELL}v${CELL}h-${CELL}z`);
   }
   const paths = byScore
     .map((segs, score) => (segs.length ? `<path data-score="${score}" d="${segs.join("")}"/>` : ""))
@@ -33,9 +35,12 @@ export function compactHeatmapSvg(opts: {
  */
 export function compactGithubSvg(raw: string): string {
   const cells: HeatCell[] = [];
-  const rectRe = /<rect[^>]*data-score="(\d)"[^>]*x="(\d+)" y="(\d+)"/g;
-  for (const m of raw.matchAll(rectRe)) {
-    cells.push({ score: Number(m[1]), x: Number(m[2]), y: Number(m[3]) });
+  for (const [rect] of raw.matchAll(/<rect\b[^>]*>/g)) {
+    const score = rect.match(/\sdata-score="(\d+)"/);
+    const x = rect.match(/\sx="(\d+)"/);
+    const y = rect.match(/\sy="(\d+)"/);
+    if (!score || !x || !y) return "";
+    cells.push({ score: Number(score[1]), x: Number(x[1]), y: Number(y[1]) });
   }
   if (cells.length === 0) return "";
 
